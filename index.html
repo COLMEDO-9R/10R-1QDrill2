@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Student Profile - String Showcase</title>
+  <link rel="stylesheet" href="https://pyscript.net/releases/2025.7.3/core.css">
+  <script type="module" src="https://pyscript.net/releases/2025.7.3/core.js"></script>
+
+  <!-- Purple CSS design -->
+  <style>
+    :root {
+      --bg-1: #f9f5ff;
+      --bg-2: #f2e9ff;
+      --accent: #7e3ff2;   /* deep purple */
+      --accent-2: #b78bff; /* light purple */
+      --muted: #5a4973;
+      --radius: 14px;
+      --shadow: 0 6px 18px rgba(90, 50, 140, 0.18);
+      font-family: "Poppins", system-ui, sans-serif;
+    }
+
+    body {
+      margin: 0;
+      height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(135deg, var(--bg-1), var(--bg-2));
+      color: #2e2143;
+    }
+
+    .card {
+      width: min(480px, 92vw);
+      background: white;
+      padding: 28px;
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+    }
+
+    h1 {
+      text-align: center;
+      margin-bottom: 18px;
+      color: var(--accent);
+    }
+
+    input {
+      width: 100%;
+      padding: 12px 14px;
+      margin: 10px 0;
+      border-radius: 10px;
+      border: 1px solid #ccc;
+      font-size: 15px;
+      transition: 0.2s;
+    }
+
+    input:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 8px rgba(126, 63, 242, 0.25);
+      outline: none;
+    }
+
+    button {
+      width: 100%;
+      padding: 12px;
+      margin-top: 14px;
+      border: none;
+      border-radius: 10px;
+      background: linear-gradient(90deg, var(--accent), var(--accent-2));
+      color: white;
+      font-weight: bold;
+      cursor: pointer;
+      font-size: 16px;
+      transition: transform 0.15s, box-shadow 0.15s;
+    }
+
+    button:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 16px rgba(126, 63, 242, 0.25);
+    }
+
+    #output {
+      margin-top: 18px;
+      padding: 14px;
+      border-radius: 10px;
+      background: #f5f0ff;
+      color: var(--muted);
+      font-size: 15px;
+      white-space: pre-line;
+      min-height: 60px;
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h1>Student Profile</h1>
+    <form>
+      <input type="text" id="name" placeholder="Enter your name">
+      <br>
+      <input type="number" id="age" placeholder="Enter your age">
+      <br>
+      <input type="text" id="school" placeholder="Enter your school">
+      <button type="button" py-dblclick="generate_message">Generate Message</button>
+    </form>
+    <div id="output"></div>
+  </div>
+
+
+  <py-script src="main.py"></py-script>
+</body>
+</html>
